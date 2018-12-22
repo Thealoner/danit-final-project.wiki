@@ -37,7 +37,6 @@ this actions will result in
 
 ## How to get Service Category
 
-***
 You can choose appearences of what you want to get
 * `get "/service_categories"` will return you everything
 * `get "/service_categories/short"` will return you shortend data
