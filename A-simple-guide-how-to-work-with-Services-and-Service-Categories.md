@@ -1,8 +1,8 @@
-How to create a Service Category
+## How to create a Service Category
 
-***
 
-* `post "/service_categories"` 
+* `post "/service_categories"`  
+
 `[  
         {
             "title": "New Service Category 1",
@@ -35,7 +35,7 @@ if you want to add several services, do `put "/{serviceCategoryId}/services"`
 
 this actions will result in 
 
-How to get Service Category
+## How to get Service Category
 
 ***
 You can choose appearences of what you want to get
