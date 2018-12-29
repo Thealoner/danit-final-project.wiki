@@ -24,7 +24,7 @@ Fields you can do something with:
 What you will find in this chapter :
 
     post:
-      "/pakets" - create all paket/pakets fields accept "contracts"
+      "/pakets" - create all paket/pakets fields except "contracts"
     
     get:
       "/pakets" - read everything, also you can search by any fiels and sort
@@ -34,7 +34,7 @@ What you will find in this chapter :
       "/pakets/{paketId}" - get packet by id
   
     put:
-      "/pakets" - update all fields of paket/pakets accept contracts
+      "/pakets" - update all fields of paket/pakets except contracts
 
       "/contracts/{contractId}/paket/{paketId}" - assign paket to contract which automatically assigns contract to paket
     
@@ -42,7 +42,7 @@ What you will find in this chapter :
       "/pakets" - delete paket/pakets
       "/pakets/{paketId}" - delete paket by id
 
-      "/contracts/{contractId}/paket/{paketId}" - delete paket from contract? which automatically deletes contract from paket
+      "/contracts/{contractId}/paket/{paketId}" - delete paket from contract, which automatically deletes contract from paket
 
 
 Every put, post and get will return you paket or pakets.
