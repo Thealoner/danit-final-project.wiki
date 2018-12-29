@@ -19,7 +19,7 @@ Fields you can do something with:
     "active": true,
     "purchasable": true
 
-    "contracts": [{"id": 1}, {"id": 2}, {"id": 3}] - needs special treatment
+    **"contracts"**: [{"id": 1}, {"id": 2}, {"id": 3}] - needs special treatment
 
 What you will find in this chapter :
 
