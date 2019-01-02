@@ -54,12 +54,14 @@ The only field left to create is "contracts". This can be done after client is a
 
 Notice, that client can have a lot of contracts, but contract can have only one client, so if you try to assign contract that have been used by another client you will fail.
 
+How to add contract
+1) If you already created a contract
 So, let say we recently created an empty contract and it have id = 1001. (you will find a tutorial of how to make it in another chapter) 
 
 To assign a contract to client you should
 
 > method: `PUT`  
-uri: `/contracts/{contractId}/client/{clientId}`  
+uri: `/clients/{clientId}/contract/{contractId}`  
 accept: nothing
 
 Success Response:
@@ -81,6 +83,65 @@ Error Response:
           "message": "Access Denied",
           "path": "/clients"
         }
+2) If you haven`t yet created a contract
+Then this will create an empty contract and assign it to the client (if you want to do something with this contract see Contract):
+
+> method: `POST`  
+uri: `/clients/{clientId}/contracts`  
+accept: List
+
+      [
+        {
+            "startDate": "03-08-2018",
+            "endDate": "03-08-2019"
+        }
+      ]
+
+Success Response:
+
+* Code: 200 
+* Content:
+
+       {
+         "data": {
+            "id": 1002,
+                "createdBy": "Admin",
+                "creationDate": "02-01-2019 17-40-59",
+                "lastModifiedBy": "Admin",
+                "lastModifiedDate": "02-01-2019 17-40-59",
+                "firstName": "Name",
+                "lastName": "Surname",
+                "gender": "Female",
+                "birthDate": "17-03-1979",
+                "phoneNumber": "958-143-9304",
+                "email": "name3132@amazonaws.com",
+                "active": true,
+        "contracts": [
+            {
+                "id": 1002,
+                "createdBy": "Admin",
+                "creationDate": "02-01-2019 19-31-09",
+                "lastModifiedBy": "Admin",
+                "lastModifiedDate": "02-01-2019 19-31-10",
+                "startDate": "03-08-2018",
+                "endDate": "03-08-2019",
+                "credit": null,
+                "packageId": null,
+                "clientId": 1002,
+                "active": null,
+                "cards": null
+              }
+           ]
+           },
+           "meta": {
+              "totalElements": 1,
+              "currentPage": 1,
+              "pagesTotal": 1,
+              "elementsPerPage": 1,
+              "currentElements": 1
+            }
+      }
+
 
 ## Read
 
@@ -348,6 +409,67 @@ OR
           "message": "Access Denied",
           "path": "/clients"
         }
+
+
+Also, you can read all contracts of the client by
+
+> method: `GET`  
+uri: `/clients/{clientId}/contracts/ids`  
+accept: nothing
+
+OR
+
+> method: `GET`  
+uri: `/clients/{clientId}/contracts/short`  
+accept: nothing
+
+OR
+
+> method: `GET`  
+uri: `/clients/{clientId}/contracts`  
+accept: nothing
+
+Success Response:
+    
+* Code: 200 Success 
+* Content: 
+
+      {
+          "data": [
+               {
+                  "id": 3,
+                  "createdBy": "SuperUser",
+                  "creationDate": "02-01-2019 14-52-10",
+                  "lastModifiedBy": "SuperUser",
+                  "lastModifiedDate": "02-01-2019 14-52-10",
+                  "startDate": "03-08-2018",
+                  "endDate": "03-08-2019",
+                  "credit": 10000,
+                  "packageId": 2,
+                  "clientId": 2,
+                  "active": true,
+                  "cards": [
+                       {
+                          "id": 3,
+                          "createdBy": "SuperUser",
+                          "creationDate": "02-01-2019 14-52-10",
+                          "lastModifiedBy": "SuperUser",
+                          "lastModifiedDate": "02-01-2019 14-52-10",
+                          "code": "999888775784",
+                          "active": true,
+                          "contractId": 3
+                      }
+                  ]
+               }
+           ],
+            "meta": {
+               "totalElements": 1,
+               "currentPage": 1,
+               "pagesTotal": 1,
+               "elementsPerPage": 6,
+               "currentElements": 1
+          }
+      }
 
 ## Update
 
