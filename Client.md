@@ -229,20 +229,20 @@ Success Response:
                             "code": "999777856412",
                             "active": true,
                             "contractId": 2
-                        }
-                    ]
-                }
-            ]
-        }, ......
-     ],
-     "meta": {
-        "totalElements": 32,
-        "currentPage": 1,
-        "pagesTotal": 6,
-        "elementsPerPage": 6,
-        "currentElements": 6
-       }
-      }
+                              }
+                          ]
+                      }
+                  ]
+              }, ......
+           ],
+           "meta": {
+              "totalElements": 32,
+              "currentPage": 1,
+              "pagesTotal": 6,
+              "elementsPerPage": 6,
+              "currentElements": 6
+             }
+            }
        
 
 > method: `GET`  
@@ -316,15 +316,15 @@ Success Response:
             "email": "tfeechum5@posterous.com",
             "active": true
         }
-    ],
-    "meta": {
-        "totalElements": 32,
-        "currentPage": 1,
-        "pagesTotal": 6,
-        "elementsPerPage": 6,
-        "currentElements": 6
-       }
-      }
+          ],
+          "meta": {
+              "totalElements": 32,
+              "currentPage": 1,
+              "pagesTotal": 6,
+              "elementsPerPage": 6,
+              "currentElements": 6
+             }
+            }
 
 > method: `GET`  
 uri: `/clients/ids`  
