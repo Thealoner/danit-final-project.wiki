@@ -42,9 +42,9 @@ What you will find in this chapter :
 
 ## Create
 
-> method: `POST`
-uri: `/contracts`
-accept: List
+> method: `POST`  
+uri: `/contracts`  
+accept: List  
 
       [
           {
@@ -90,27 +90,27 @@ To assign paket, client and card you need to make separate requests:
 
 For paket:
 
-> method: `PUT`
-uri: `/contracts/{contractId}/paket/{paketId}`
-accept: nothing
+> method: `PUT`  
+uri: `/contracts/{contractId}/paket/{paketId}`  
+accept: nothing  
 
 For client:
 
-> method: `PUT`
-uri: `/contracts/{contractId}/client/{clientId}`
-accept: nothing
+> method: `PUT`  
+uri: `/contracts/{contractId}/client/{clientId}`  
+accept: nothing  
 
 For card
 
-> method: `PUT`
-uri: `/contracts/{contractId}/card/{cardId}`
-accept: nothing
+> method: `PUT`  
+uri: `/contracts/{contractId}/card/{cardId}`  
+accept: nothing  
 
 OR
 
-> method: `PUT`
-uri: `/contracts/{contractId}/cards`
-accept: List
+> method: `PUT`  
+uri: `/contracts/{contractId}/cards`  
+accept: List  
 
       [
         {"id": 4}, 
@@ -121,21 +121,21 @@ Now your contract is full
 
 ## Read
 
-> method: `GET`
-uri: `/contracts`
-accept: nothing
+> method: `GET`  
+uri: `/contracts`  
+accept: nothing  
 
 OR
 
-> method: `GET`
-uri: `/contracts/short`
-accept: nothing
+> method: `GET`  
+uri: `/contracts/short`  
+accept: nothing  
 
 OR
 
-> method: `GET`
-uri: `/contracts/ids`
-accept: nothing
+> method: `GET`  
+uri: `/contracts/ids`  
+accept: nothing  
 
 Success Response:
 
@@ -201,3 +201,102 @@ Success Response:
               "currentElements": 6
           }
       }
+
+OR
+
+> method: `GET`  
+uri: `/contracts/{contractId}`  
+accept: nothing  
+
+## Update
+
+> method: `PUT`  
+uri: `/contracts`  
+accept: List  
+
+      [
+          {
+              "id": 1
+              "startDate": "03-08-2018",
+              "endDate": "03-08-2019",
+              "credit": 10000,
+              "active": true
+          }
+      ]
+
+For other entities you should make another query:
+
+For paket:
+
+> method: `PUT`  
+uri: `/contracts/{contractId}/paket/{paketId}`  
+accept: nothing  
+
+AND
+
+> method: `DELETE`   
+uri: `/contracts/{contractId}/paket/{paketId}`  
+accept: nothing  
+
+For client:
+
+> method: `PUT`  
+uri: `/contracts/{contractId}/client/{clientId}`  
+accept: nothing  
+
+AND
+
+> method: `DELETE`  
+uri: `/contracts/{contractId}/client/{clientId}`  
+accept: nothing  
+
+For card
+
+> method: `PUT`  
+uri: `/contracts/{contractId}/card/{cardId}`  
+accept: nothing  
+
+OR
+
+> method: `PUT`  
+uri: `/contracts/{contractId}/cards`  
+accept: List  
+
+      [
+        {"id": 4}, 
+        {"id": 5}
+      ]
+
+AND
+
+> method: `DELETE`  
+uri: `/contracts/{contractId}/card/{cardId}`  
+accept: nothing  
+
+OR
+
+> method: `DELETE`  
+uri: `/contracts/{contractId}/cards`  
+accept: List  
+
+      [
+        {"id": 4}, 
+        {"id": 5}
+      ]
+
+## Delete
+
+> method: `DELETE`  
+uri: `/contracts`  
+accept: List  
+
+      [
+        {"id": 4}, 
+        {"id": 5}
+      ]
+
+OR
+
+> method: `DELETE`  
+uri: `/contracts/{contractId}`  
+accept: nothing  
