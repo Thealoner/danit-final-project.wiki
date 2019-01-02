@@ -38,3 +38,86 @@ What you will find in this chapter :
         "/contracts/{contractId}/client/{clientId}" - delete client from contract, which automatically deletes contract from client
         "/contracts/{contractId}/card/{cardId}" - delete card from contract, which automatically deletes contract from card
         "/contracts/{contractId}/cards" - delete cards from contract, which automatically contract from contracts
+
+
+## Create
+
+> method: `POST`
+uri: `/contracts`
+accept: List
+
+      [
+          {
+              "startDate": "03-08-2018",
+              "endDate": "03-08-2019",
+              "credit": 10000,
+              "active": true
+          }
+      ]
+
+Success Response:
+
+* Code: 200
+* Content:
+
+      {
+          "data": [
+              {
+                  "id": 1004,
+                  "createdBy": "Admin",
+                  "creationDate": "02-01-2019 21-21-12",
+                  "lastModifiedBy": "Admin",
+                  "lastModifiedDate": "02-01-2019 21-21-12",
+                  "startDate": "03-08-2018",
+                  "endDate": "03-08-2019",
+                  "credit": 10000,
+                  "packageId": null,
+                  "clientId": null,
+                  "active": true,
+                  "cards": null
+              }
+          ],
+          "meta": {
+              "totalElements": 1,
+              "currentPage": 1,
+              "pagesTotal": 1,
+              "elementsPerPage": 1,
+              "currentElements": 1
+          }
+      }
+
+To assign paket, client and card you need to make separate requests:
+
+For paket:
+
+> method: `PUT`
+uri: `/contracts/{contractId}/paket/{paketId}`
+accept: nothing
+
+For client:
+
+> method: `PUT`
+uri: `/contracts/{contractId}/client/{clientId}`
+accept: nothing
+
+For card
+
+> method: `PUT`
+uri: `/contracts/{contractId}/card/{cardId}`
+accept: nothing
+
+OR
+
+> method: `PUT`
+uri: `/contracts/{contractId}/cards`
+accept: List
+
+      [
+        {"id": 4}, 
+        {"id": 5}
+      ]
+
+Now your contract is full
+
+## Read
+
