@@ -1,3 +1,15 @@
+Fields you can do something with:
+
+            "id": 2,
+            "firstName": "Camille",
+            "lastName": "Gilfoy",
+            "gender": "Female",
+            "birthDate": "06-05-1988",
+            "phoneNumber": "285-186-2191",
+            "email": "cgilfoy1@storify.com",
+            "active": true,
+            "contracts": [{},{},{}] - needs special treatment
+
 Let's consider how you can perform CRUD operations on client
 
 ## Create
