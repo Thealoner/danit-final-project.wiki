@@ -121,3 +121,83 @@ Now your contract is full
 
 ## Read
 
+> method: `GET`
+uri: `/contracts`
+accept: nothing
+
+OR
+
+> method: `GET`
+uri: `/contracts/short`
+accept: nothing
+
+OR
+
+> method: `GET`
+uri: `/contracts/ids`
+accept: nothing
+
+Success Response:
+
+* Code: 200
+* Content:
+
+      {
+          "data": [
+              {
+                  "id": 3,
+                  "cards": [
+                      {
+                          "id": 3
+                      }
+                  ]
+              },
+              {
+                  "id": 4,
+                  "cards": [
+                      {
+                          "id": 4
+                      }
+                  ]
+              },
+              {
+                  "id": 5,
+                  "cards": [
+                      {
+                          "id": 5
+                      }
+                  ]
+              },
+              {
+                  "id": 6,
+                  "cards": [
+                      {
+                          "id": 6
+                      }
+                  ]
+              },
+              {
+                  "id": 7,
+                  "cards": [
+                      {
+                          "id": 7
+                      }
+                  ]
+              },
+              {
+                  "id": 8,
+                  "cards": [
+                      {
+                          "id": 8
+                      }
+                  ]
+              }
+          ],
+          "meta": {
+              "totalElements": 12,
+              "currentPage": 1,
+              "pagesTotal": 2,
+              "elementsPerPage": 6,
+              "currentElements": 6
+          }
+      }
